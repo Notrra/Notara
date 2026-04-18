@@ -1,18 +1,15 @@
 # Examples
 
-This directory contains canonical valid examples for Notara v1.
+This directory contains canonical valid examples for Notara v2.
 
-Native filename examples:
+Current standardized filename examples:
 
 - `empty.notara`: empty document body
 - `hello.notara`: single-line document
 - `multiline.notara`: multiline plain-text document with a paragraph break
 
-Google Docs-compatible filename alias examples:
+In Notara v2, `.txt` is not required for ordinary text-editor workflows. The
+current standardized filename form is `.notara`.
 
-- `empty.notara.txt`: empty document body
-- `hello.notara.txt`: single-line document
-- `multiline.notara.txt`: multiline plain-text document with a paragraph break
-
-Paired `.notara` and `.notara.txt` examples are byte-identical except for the
-filename.
+Historical v1 examples that include the archived `.notara.txt` compatibility
+form are preserved in [archive/v1/](archive/v1/).

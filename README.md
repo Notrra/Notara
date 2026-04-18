@@ -2,34 +2,40 @@
 
 Notara is an open, minimal plain-text document format standard.
 
-Version 1 defines a deliberately small file type for plain written content:
+Version 2 defines a deliberately small file type for plain written content:
 
-- primary extension: `.notara`
-- Google Docs-compatible alias: `.notara.txt`
+- standardized extension: `.notara`
 - encoding: UTF-8
 - structure: the entire file is the document body
 - metadata: none
 - markup: none
 
-Notara v1 is documentation-first. This repository defines the format and
-includes canonical example files.
+Notara v2 is documentation-first. This repository defines the current format
+and includes canonical example files.
 
-The `.notara.txt` alias exists for interoperability with tools that recognize
-`.txt` but not custom plain-text extensions. See the specification for the
-normative rules.
+## Current Specification
 
-## Specification
+See [spec/notara-v2.md](spec/notara-v2.md) for the normative definition of the
+current format.
 
-See [spec/notara-v1.md](spec/notara-v1.md) for the normative format
-definition.
+## Current Examples
 
-## Examples
-
-See the files in [examples/](examples/) for valid Notara v1 documents:
+See the files in [examples/](examples/) for valid Notara v2 documents:
 
 - `empty.notara`
-- `empty.notara.txt`
 - `hello.notara`
-- `hello.notara.txt`
 - `multiline.notara`
-- `multiline.notara.txt`
+
+## Migration From v1
+
+Renaming a v1 file from `*.notara.txt` to `*.notara` is byte-for-byte lossless.
+Only the filename changes; the document body format does not.
+
+## Archived v1
+
+Notara v1 is preserved as a historical specification that standardized both
+`.notara` and `.notara.txt`.
+
+- Archived spec pointer: [spec/notara-v1.md](spec/notara-v1.md)
+- Historical spec text: [spec/archive/notara-v1.md](spec/archive/notara-v1.md)
+- Historical examples: [examples/archive/v1/](examples/archive/v1/)
