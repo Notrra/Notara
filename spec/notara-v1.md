@@ -38,10 +38,16 @@ Notara v1 does not define or support:
 - Format name: `Notara`
 - Format version: `v1`
 - Primary file extension: `.notara`
+- Google Docs-compatible filename alias: `.notara.txt`
 - Provisional media type: `text/notara; charset=utf-8`
 
 The media type above is project-defined for Notara v1. It is not an
 IANA-registered media type.
+
+When a Notara v1 document is distributed using the `.notara.txt` filename
+alias for Google Docs or Google Drive workflows, `text/plain; charset=utf-8`
+may be used as a compatibility transport type. This transport choice does not
+change the format semantics; the file body remains Notara v1 plain text.
 
 ## File Model
 
@@ -52,6 +58,20 @@ headers, front matter, footers, delimiters, or embedded version markers.
 
 No metadata fields are defined by the format. A consumer must treat the file
 contents as document text only.
+
+## Filename Interoperability
+
+Notara v1 defines two standardized filename forms:
+
+- `.notara` is the canonical native filename form.
+- `.notara.txt` is the standardized Google Docs-compatible filename form.
+
+Both filename forms contain identical Notara v1 content. Renaming a valid file
+between `.notara` and `.notara.txt` is lossless and does not change the
+document body, version, or validity.
+
+No headers, wrappers, metadata fields, or conversion markers are added to a
+file for compatibility with the `.notara.txt` alias.
 
 ## Normative Rules
 
@@ -70,6 +90,14 @@ The following requirements define a valid Notara v1 file.
 - No required header is allowed or expected.
 - No required metadata is allowed or expected.
 - No markup syntax is defined.
+
+### Filenames
+
+- File validity is determined by the content rules in this specification, not
+  by filename alone.
+- A valid Notara v1 document body may be stored using either the `.notara` or
+  `.notara.txt` filename form.
+- The `.txt` extension by itself is not a standardized Notara v1 filename.
 
 ### Newlines
 
@@ -94,13 +122,13 @@ These examples are valid Notara v1 documents.
 
 ### Empty Document
 
-File: `examples/empty.notara`
+Files: `examples/empty.notara`, `examples/empty.notara.txt`
 
-This file has zero bytes and represents an empty document body.
+These files have zero bytes and represent an empty document body.
 
 ### Single-Line Document
 
-File: `examples/hello.notara`
+Files: `examples/hello.notara`, `examples/hello.notara.txt`
 
 ```text
 Hello from Notara.
@@ -108,7 +136,7 @@ Hello from Notara.
 
 ### Multiline Document
 
-File: `examples/multiline.notara`
+Files: `examples/multiline.notara`, `examples/multiline.notara.txt`
 
 ```text
 Notara is plain text.
@@ -132,7 +160,10 @@ The following inputs are invalid Notara v1 files:
 
 A writer is conformant with Notara v1 if it:
 
-- emits files using the `.notara` extension when producing Notara documents
+- emits files using the `.notara` extension when producing native Notara
+  documents
+- emits files using the `.notara.txt` filename form when targeting Google
+  Docs-compatible workflows
 - encodes output as UTF-8
 - does not write a BOM
 - does not write NUL bytes
@@ -144,18 +175,29 @@ A writer is conformant with Notara v1 if it:
 A reader is conformant with Notara v1 if it:
 
 - accepts valid UTF-8 Notara files
+- recognizes both `.notara` and `.notara.txt` if it validates or filters by
+  filename extension
 - rejects files that contain a BOM
 - rejects files that contain NUL bytes
 - preserves the document body as plain text
 - accepts both LF and CRLF input line endings
+- does not assign different semantics based on whether an approved file uses
+  `.notara` or `.notara.txt`
 
 ## Acceptance Scenarios
 
 The following scenarios should be treated as acceptance criteria for Notara v1:
 
 - `examples/empty.notara` is valid and represents an empty document.
+- `examples/empty.notara.txt` is valid and represents an empty document.
 - `examples/hello.notara` is valid and renders as exactly one line of text.
+- `examples/hello.notara.txt` is valid and renders identically to
+  `examples/hello.notara`.
 - `examples/multiline.notara` is valid and preserves paragraph breaks exactly.
+- `examples/multiline.notara.txt` is valid and preserves paragraph breaks
+  exactly.
+- Renaming a valid `.notara` file to `.notara.txt` does not change validity or
+  body content.
 - A UTF-8 file with LF line endings is valid.
 - A UTF-8 file with CRLF line endings is accepted by readers.
 - A file containing a BOM is invalid.
@@ -164,3 +206,7 @@ The following scenarios should be treated as acceptance criteria for Notara v1:
 - A file containing arbitrary non-UTF-8 bytes is invalid.
 - Consumers must not infer metadata, styling, or semantic structure from the
   text.
+- Consumers must not infer metadata, styling, or document structure from the
+  `.notara.txt` compatibility alias.
+- Google Docs compatibility is a filename and transport interoperability rule;
+  the Notara body format remains unchanged.

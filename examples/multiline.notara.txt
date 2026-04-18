@@ -1,0 +1,4 @@
+Notara is plain text.
+
+Each line is part of the document body.
+Paragraph breaks are preserved exactly.
